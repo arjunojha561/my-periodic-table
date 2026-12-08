@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Periodic Table</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("pttheme")||"light"}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="hero" role="dialog" aria-label="Welcome">
+  <button class="themebtn" style="position:absolute;top:16px;right:16px;z-index:3" aria-label="Switch colour theme"></button>
+  <div class="hc">
+    <div class="scene"><div class="atom3d"><div class="spin"><div class="nuc"></div>
+      <div class="orb o1"><i style="--s:3s"><b></b></i></div><div class="orb o2"><i style="--s:4.2s"><b></b></i></div><div class="orb o3"><i style="--s:5.5s"><b></b></i></div></div></div></div>
+    <p class="hs" style="margin-bottom:6px">AKTU Innovation and Thinking Lab</p>
+    <h2 class="ht">Interactive Periodic Table</h2>
+    <p class="hs">Explore all 118 elements, watch their atoms come alive, and test your chemistry knowledge.</p>
+    <div class="pills"><span>118 elements</span><span>3D atoms and molecules</span><span>Quiz and flashcards</span></div>
+    <button class="go" id="start">Start exploring</button>
+  </div>
+</div>
+<header>
+  <div><h1>Interactive Periodic Table</h1><div class="lab">AKTU Innovation and Thinking Lab</div></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><nav role="tablist"><button role="tab" data-v="table" aria-selected="true">Table</button><button role="tab" data-v="quiz" aria-selected="false">Quiz</button><button role="tab" data-v="cards" aria-selected="false">Flashcards</button><button role="tab" data-v="mol" aria-selected="false">3D View</button></nav><button class="themebtn" aria-label="Switch colour theme"></button></div>
+</header>
+<main>
+<section id="table">
+  <div class="daily" id="daily"></div>
+  <div class="bar"><input id="q" type="search" placeholder="Search by name, symbol or number" aria-label="Search elements"><div id="chips" class="bar" style="margin:0"></div></div>
+  <div class="wrap">
+    <div class="scroll"><div id="grid"></div></div>
+    <aside class="side" id="side" aria-live="polite"></aside>
+  </div>
+</section>
+<section id="quiz" hidden></section>
+<section id="cards" hidden></section>
+<section id="mol" hidden></section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
+
